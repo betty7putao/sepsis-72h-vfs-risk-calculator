@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Research calculator for failure to achieve vasopressor-free survival by 72 hours in adults with sepsis."
+    />
+    <title>72-hour Vasopressor-Free Survival Risk Calculator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2311251f'/><text x='32' y='39' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'>72h</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span class="brand-mark" aria-hidden="true">72h</span>
+          <span>
+            <strong data-copy="brand">Sepsis Risk Calculator</strong>
+            <small data-copy="brandSub">Vasopressor-free survival</small>
+          </span>
+        </a>
+        <div class="header-actions">
+          <span class="privacy-pill" data-copy="privacyShort">Local calculation</span>
+          <button class="language-button" id="languageButton" type="button" aria-label="Switch language">
+            中文
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow" data-copy="researchUse">For research use only</div>
+        <h1 data-copy="title">72-hour vasopressor-free survival failure risk</h1>
+        <p class="hero-lede" data-copy="subtitle">
+          Estimate the probability of death between 24 and 72 hours after ICU admission or continued
+          vasopressor use during hours 48–72.
+        </p>
+        <div class="privacy-note" role="note">
+          <span aria-hidden="true">✓</span>
+          <span data-copy="privacy">
+            All calculations run in this browser. Values are not stored or transmitted.
+          </span>
+        </div>
+      </section>
+
+      <div class="calculator-shell">
+        <form id="riskForm" class="input-panel" novalidate>
+          <section class="form-section" aria-labelledby="clinical-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker" data-copy="step1">Step 1</p>
+                <h2 id="clinical-heading" data-copy="clinicalHeading">Clinical characteristics</h2>
+              </div>
+              <p data-copy="clinicalHelp">Select conditions and treatments present during the first 24 ICU hours.</p>
+            </div>
+            <div id="binaryFields" class="binary-grid"></div>
+          </section>
+
+          <section class="form-section" aria-labelledby="labs-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker" data-copy="step2">Step 2</p>
+                <h2 id="labs-heading" data-copy="labsHeading">Age and first laboratory results</h2>
+              </div>
+              <p data-copy="labsHelp">Use the first value recorded within 24 hours after ICU admission.</p>
+            </div>
+            <div id="numericFields" class="numeric-grid"></div>
+          </section>
+
+          <div id="formAlert" class="form-alert" role="alert" hidden></div>
+          <div class="form-actions">
+            <button class="secondary-button" id="resetButton" type="button" data-copy="reset">Reset example</button>
+            <button class="primary-button" type="submit" data-copy="calculate">Calculate risk</button>
+          </div>
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="result-card">
+            <p class="result-label" data-copy="resultLabel">Estimated probability</p>
+            <div class="risk-value" id="riskValue">—</div>
+            <div class="risk-meter" aria-hidden="true">
+              <div class="risk-meter-fill" id="riskMeterFill"></div>
+              <div class="reference-marker" title="MIMIC-IV internal validation threshold: 50.8%"></div>
+            </div>
+            <p class="result-outcome" data-copy="resultOutcome">
+              Failure to achieve vasopressor-free survival by 72 hours
+            </p>
+            <div id="referenceMessage" class="reference-message" hidden></div>
+            <p class="result-caution" data-copy="resultCaution">
+              This probability supports research and validation. It must not replace clinical judgment or guide
+              treatment on its own.
+            </p>
+          </div>
+
+          <div class="context-card">
+            <h3 data-copy="modelHeading">Model context</h3>
+            <dl>
+              <div><dt data-copy="modelType">Model</dt><dd>Logistic regression</dd></div>
+              <div><dt data-copy="predictors">Predictors</dt><dd>19</dd></div>
+              <div><dt data-copy="development">Development</dt><dd>MIMIC-IV</dd></div>
+              <div><dt data-copy="validation">Validation</dt><dd>MIMIC-III, eICU-CRD</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <section class="evidence-section">
+        <div class="section-heading evidence-heading">
+          <div>
+            <p class="section-kicker" data-copy="evidenceKicker">Validation evidence</p>
+            <h2 data-copy="evidenceTitle">Performance across three cohorts</h2>
+          </div>
+          <p data-copy="evidenceNote">
+            Thresholds maximize the Youden index within each cohort and are descriptive, not universal treatment cutoffs.
+          </p>
+        </div>
+        <div class="performance-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-copy="cohort">Cohort</th>
+                <th>AUC (95% CI)</th>
+                <th data-copy="threshold">Threshold</th>
+                <th data-copy="sensitivity">Sensitivity</th>
+                <th data-copy="specificity">Specificity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>MIMIC-IV</td><td>0.770 (0.753–0.786)</td><td>0.508</td><td>0.647</td><td>0.762</td></tr>
+              <tr><td>MIMIC-III</td><td>0.733 (0.716–0.750)</td><td>0.523</td><td>0.640</td><td>0.711</td></tr>
+              <tr><td>eICU-CRD</td><td>0.819 (0.810–0.827)</td><td>0.422</td><td>0.714</td><td>0.790</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes-grid">
+        <article>
+          <h2 data-copy="whoHeading">Intended population</h2>
+          <p data-copy="whoText">
+            Adults with Sepsis-3 who reached the 24-hour ICU prediction point. Inputs describe the first 24 ICU hours.
+          </p>
+        </article>
+        <article>
+          <h2 data-copy="limitsHeading">Important limitations</h2>
+          <p data-copy="limitsText">
+            Calibration varied across databases and deviated more in eICU-CRD. Recalibration is recommended before
+            clinical implementation in a new setting.
+          </p>
+        </article>
+        <article>
+          <h2 data-copy="unitsHeading">Units and missing data</h2>
+          <p data-copy="unitsText">
+            Enter values in the displayed units. The published model was developed after multiple imputation; this
+            calculator requires all 19 inputs and does not impute missing values.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p data-copy="footer">
+        Research prototype derived from the final logistic regression model. Version 1.0 · 11 December 2026.
+      </p>
+    </footer>
+
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
